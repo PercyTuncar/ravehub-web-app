@@ -207,7 +207,7 @@ export function BTSRegistrationModal() {
                   <WhatsAppButton
                     groupNumber={1}
                     active={true}
-                    link={"https://chat.whatsapp.com/LifK6cn02Ts1dnegKxXea3"}
+                    link={"https://chat.whatsapp.com/HIAEH61M8vk4Alx7Aw6lg6"}
                   />
                   <WhatsAppButton groupNumber={2} active={false} membersCount={1025} />
                 </div>

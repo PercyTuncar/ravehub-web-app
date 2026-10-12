@@ -43,7 +43,7 @@ const GROUPS: WhatsAppGroup[] = [
     country: "Perú",
     flag: "💜",
     name: "BTS 2026 🇵🇪",
-    url: "https://chat.whatsapp.com/LifK6cn02Ts1dnegKxXea3",
+    url: "https://chat.whatsapp.com/HIAEH61M8vk4Alx7Aw6lg6",
   },
   {
     id: "girls",
