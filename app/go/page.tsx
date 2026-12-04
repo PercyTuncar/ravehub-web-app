@@ -54,7 +54,7 @@ export default async function BioLinkPage() {
                         "position": index + 1,
                         "name": event.name,
                         "startDate": event.startDate,
-                        "url": `https://ravehublatam.com/eventos/${event.slug}/comprar`,
+                        "url": `https://ravehublatam.com/eventos/${event.slug}/entradas`,
                         "image": event.mainImageUrl,
                         "location": {
                             "@type": "Place",
@@ -67,7 +67,7 @@ export default async function BioLinkPage() {
                         },
                         "offers": {
                             "@type": "Offer",
-                            "url": `https://ravehublatam.com/eventos/${event.slug}/comprar`,
+                            "url": `https://ravehublatam.com/eventos/${event.slug}/entradas`,
                             "availability": "https://schema.org/InStock"
                         }
                     }))

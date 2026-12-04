@@ -49,7 +49,7 @@ export function EventCard({ event }: EventCardProps) {
             className="group relative w-full aspect-video rounded-3xl overflow-hidden bg-[#111] border border-white/5 shadow-lg shadow-black/40 hover:shadow-cyan-500/10 transition-all duration-500"
         >
             <Link
-                href={`/eventos/${event.slug}/comprar`}
+                href={`/eventos/${event.slug}/entradas`}
                 className="block w-full h-full"
                 onClick={() => logBioEvent('event_click', { targetId: event.id, targetName: event.name, country: event.location.countryCode })}
             >
