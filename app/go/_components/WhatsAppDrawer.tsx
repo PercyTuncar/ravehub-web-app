@@ -28,16 +28,10 @@ const GROUPS: WhatsAppGroup[] = [
     id: "pe",
     country: "Perú",
     flag: "🇵🇪",
-    name: "Ravehub Perú",
+    name: "Ultra Perú",
     url: "https://chat.whatsapp.com/HKg7kLPcGTQHWbnIMCejbh?s=cl&p=i&iam=2",
   },
-  {
-    id: "army",
-    country: "Perú",
-    flag: "🇵🇪",
-    name: "Grupo Army aquí",
-    url: "https://entradasbts.com/eventos/",
-  },
+  
   {
     id: "bts",
     country: "Perú",
