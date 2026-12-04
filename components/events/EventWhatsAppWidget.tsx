@@ -96,7 +96,7 @@ export function EventWhatsAppWidget({ event }: EventWhatsAppWidgetProps) {
             }}
           >
             <a
-              href="https://chat.whatsapp.com/FCKnhghrFJAKPFz0jb38ZH?s=cl&p=i&iam=2"
+              href="https://chat.whatsapp.com/HKg7kLPcGTQHWbnIMCejbh?s=cl&p=i&iam=2"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-3 relative z-10"
