@@ -33,6 +33,7 @@ export function TermsModal({ isOpen, onOpenChange, onAccept }: TermsModalProps) 
                         {/* Header Section */}
                         <div className="space-y-4">
                             <p className="text-zinc-500 text-xs uppercase tracking-wider">Vigencia: A partir del 01 de Enero de 2025</p>
+                            <p className="text-zinc-500 text-[10px] uppercase tracking-wider">Última actualización: 10 de marzo de 2025</p>
                             <div className="bg-zinc-900/30 p-4 rounded-xl border border-white/5">
                                 <p className="text-zinc-300">
                                     <span className="font-medium text-zinc-200">Aviso Importante:</span> Al hacer clic en "Aceptar" o al comprar cualquier producto en ravehublatam.com, usted acepta vincularse jurídicamente por estas condiciones, las cuales incluyen de manera integral las políticas de reembolso, mora y retracto detalladas a continuación.
@@ -77,7 +78,7 @@ export function TermsModal({ isOpen, onOpenChange, onAccept }: TermsModalProps) 
                             <div className="space-y-2">
                                 <h4 className="font-medium text-zinc-200">Artículo 4: Pagos y Plazos</h4>
                                 <ul className="list-disc pl-5 space-y-1 marker:text-zinc-600">
-                                    <li><span className="text-zinc-300">4.1. Cuota Inicial (Pie):</span> El Usuario deberá pagar una cuota inicial no reembolsable que incluye el 100% del Cargo por Servicio más un porcentaje del valor del ticket.</li>
+                                    <li><span className="text-zinc-300">4.1. Cuota Inicial (Pie):</span> El Usuario deberá pagar una cuota inicial no reembolsable que incluye el 100% del Cargo por Servicio más un porcentaje del valor del ticket, salvo lo dispuesto en el Artículo 10.3.</li>
                                     <li><span className="text-zinc-300">4.2. Calendario de Pagos:</span> Es obligación esencial del Usuario cumplir con las fechas de pago estipuladas en su panel de usuario. El seguimiento es responsabilidad exclusiva del comprador.</li>
                                 </ul>
                             </div>
@@ -97,24 +98,24 @@ export function TermsModal({ isOpen, onOpenChange, onAccept }: TermsModalProps) 
 
                                 <div className="mt-2 space-y-4 pl-4 border-l border-zinc-800">
                                     <div>
-                                        <p className="text-zinc-300 mb-1">5.1. Mora y Pérdida del Precio Congelado (Regla de los 3 Días)</p>
-                                        <p className="text-zinc-500">Si el Usuario no realiza el pago de una cuota en la fecha pactada, dispondrá de un plazo de gracia de tres (3) días corridos para regularizar su situación manteniendo el precio original. Si vencido este plazo el pago no se ha acreditado, el Usuario perderá el beneficio del precio promocional.</p>
+                                        <p className="text-zinc-300 mb-1">6.1. Mora y Pérdida del Precio Congelado (Regla de las 24 Horas)</p>
+                                        <p className="text-zinc-500">Si el Usuario no realiza el pago de una cuota en la fecha pactada, dispondrá de un plazo de gracia de veinticuatro (24) horas para regularizar su situación manteniendo el precio original. Si vencido este plazo el pago no se ha acreditado, el Usuario perderá el beneficio del precio promocional.</p>
                                         <p className="text-zinc-500 mt-1 italic">Consecuencia: El saldo pendiente se recalculará al valor de la fase de venta vigente.</p>
                                     </div>
 
                                     <div>
-                                        <p className="text-zinc-300 mb-1">5.2. Plazo Final de Regularización (Regla de los 10 Días)</p>
-                                        <p className="text-zinc-500">Una vez actualizado el precio, el Usuario dispondrá de un plazo final de diez (10) días corridos para abonar el nuevo saldo ajustado.</p>
+                                        <p className="text-zinc-300 mb-1">6.2. Plazo Final de Regularización (Regla de los 5 Días)</p>
+                                        <p className="text-zinc-500">Una vez actualizado el precio, el Usuario dispondrá de un plazo final de cinco (5) días corridos para abonar el nuevo saldo ajustado.</p>
                                     </div>
 
                                     <div>
-                                        <p className="text-zinc-300 mb-1">5.3. Presunción de Desistimiento y Daño Patrimonial</p>
-                                        <p className="text-zinc-500">Si transcurridos los diez (10) días el Usuario no ha completado el pago, se asumirá que desiste de la compra. El Usuario reconoce que su incumplimiento genera un daño patrimonial directo a Ravehub (bloqueo de stock, gastos administrativos y lucro cesante).</p>
+                                        <p className="text-zinc-300 mb-1">6.3. Presunción de Desistimiento y Daño Patrimonial</p>
+                                        <p className="text-zinc-500">Si transcurridos los cinco (5) días el Usuario no ha completado el pago, se asumirá que desiste de la compra. El Usuario reconoce que su incumplimiento genera un daño patrimonial directo a Ravehub (bloqueo de stock, gastos administrativos y lucro cesante).</p>
                                     </div>
 
                                     <div>
-                                        <p className="text-zinc-300 mb-1">5.4. Ejecución de la Penalidad</p>
-                                        <p className="text-zinc-500">En virtud del daño reconocido, Ravehub procederá a cancelar la reserva y retendrá los montos abonados previamente en concepto de indemnización. No habrá derecho a reembolso.</p>
+                                        <p className="text-zinc-300 mb-1">6.4. Ejecución de la Penalidad</p>
+                                        <p className="text-zinc-500">En virtud del daño reconocido, Ravehub procederá a cancelar la reserva y retendrá los montos abonados previamente en concepto de indemnización. No habrá derecho a reembolso. Lo anterior aplica únicamente a incumplimientos del Usuario y no afecta la garantía del Artículo 10.3 para Usuarios que cumplieron sus pagos.</p>
                                     </div>
                                 </div>
                             </div>
@@ -127,33 +128,55 @@ export function TermsModal({ isOpen, onOpenChange, onAccept }: TermsModalProps) 
                             <div className="space-y-2">
                                 <h4 className="font-medium text-zinc-200">Artículo 7: Regla de "Solo Upgrades"</h4>
                                 <ul className="list-disc pl-5 space-y-1 marker:text-zinc-600">
-                                    <li><span className="text-zinc-300">6.1. No Cambios:</span> No se permiten cambios de fecha, lugar o asiento a solicitud del Usuario, salvo lo dispuesto en este artículo.</li>
-                                    <li><span className="text-zinc-300">6.2. Upgrades (Mejora de Ticket):</span> Ravehub fomenta la mejora de la experiencia. El Usuario podrá solicitar cambiar su ticket a una categoría superior (ej. de General a VIP) sujeto a disponibilidad, pagando la diferencia de precio y el cargo administrativo correspondiente.</li>
-                                    <li><span className="text-zinc-300">6.3. Prohibición de Downgrades:</span> No se aceptarán solicitudes de cambio a localidades de menor valor.</li>
+                                    <li><span className="text-zinc-300">7.1. No Cambios:</span> No se permiten cambios de fecha, lugar o asiento a solicitud del Usuario, salvo lo dispuesto en este artículo y en el Artículo 10.3(b).</li>
+                                    <li><span className="text-zinc-300">7.2. Upgrades (Mejora de Ticket):</span> Ravehub fomenta la mejora de la experiencia. El Usuario podrá solicitar cambiar su ticket a una categoría superior (ej. de General a VIP) sujeto a disponibilidad, pagando la diferencia de precio y el cargo administrativo correspondiente.</li>
+                                    <li><span className="text-zinc-300">7.3. Prohibición de Downgrades:</span> No se aceptarán solicitudes de cambio a localidades de menor valor.</li>
                                 </ul>
                             </div>
 
                             <div className="space-y-2">
                                 <h4 className="font-medium text-zinc-200">Artículo 8: Modificaciones Sustanciales y Lineup</h4>
                                 <ul className="list-disc pl-5 space-y-1 marker:text-zinc-600">
-                                    <li><span className="text-zinc-300">7.1. Concepto de Festival:</span> En eventos masivos, el Usuario adquiere una experiencia integral. La grilla de artistas es referencial y dinámica.</li>
-                                    <li><span className="text-zinc-300">7.2.</span> La cancelación, retraso o modificación de artistas no faculta al Usuario para solicitar la devolución, salvo que la cancelación afecte a más del 60% de la programación total.</li>
+                                    <li><span className="text-zinc-300">8.1. Concepto de Festival:</span> En eventos masivos, el Usuario adquiere una experiencia integral. La grilla de artistas es referencial y dinámica.</li>
+                                    <li><span className="text-zinc-300">8.2.</span> La cancelación, retraso o modificación de artistas no faculta al Usuario para solicitar la devolución, salvo que la cancelación afecte a más del 60% de la programación total.</li>
                                 </ul>
                             </div>
 
                             <div className="space-y-2">
                                 <h4 className="font-medium text-zinc-200">Artículo 9: Cancelación y Fuerza Mayor</h4>
                                 <ul className="list-disc pl-5 space-y-1 marker:text-zinc-600">
-                                    <li><span className="text-zinc-300">8.1. Suspensión por Fuerza Mayor:</span> En caso de que el evento no pueda realizarse por fuerza mayor, será reprogramado.</li>
-                                    <li><span className="text-zinc-300">8.2. Validez del Ticket:</span> El Ticket será válido para la nueva fecha. Si el Usuario no puede asistir, tendrá un plazo de 7 días desde el anuncio para solicitar devolución.</li>
-                                    <li><span className="text-zinc-300">8.3. Devolución de Dinero:</span> En caso de cancelación definitiva, se devolverá el Valor Nominal del Ticket.</li>
-                                    <li><span className="text-zinc-300">8.4. Protección del Cargo por Servicio:</span> El Cargo por Servicio no será reembolsado en caso de cancelación, ya que remunera el servicio de intermediación tecnológica ya ejecutado.</li>
+                                    <li><span className="text-zinc-300">9.1. Suspensión por Fuerza Mayor:</span> En caso de que el evento no pueda realizarse por fuerza mayor, será reprogramado.</li>
+                                    <li><span className="text-zinc-300">9.2. Validez del Ticket:</span> El Ticket será válido para la nueva fecha. Si el Usuario no puede asistir, tendrá un plazo de 7 días desde el anuncio para solicitar devolución.</li>
+                                    <li><span className="text-zinc-300">9.3. Devolución de Dinero:</span> En caso de cancelación definitiva, se devolverá el Valor Nominal del Ticket. El reembolso se efectuará en los plazos indicados en el Artículo 10.4.</li>
+                                    <li><span className="text-zinc-300">9.4. Protección del Cargo por Servicio:</span> El Cargo por Servicio no será reembolsado en caso de cancelación, ya que remunera el servicio de intermediación tecnológica ya ejecutado. Esto aplica a cancelaciones del evento; no aplica a fallas imputables a Ravehub (Artículo 10.3).</li>
                                 </ul>
                             </div>
 
                             <div className="space-y-2">
-                                <h4 className="font-medium text-zinc-200">Artículo 10: Limitación de Responsabilidad</h4>
-                                <p>Ravehub no será responsable por daños indirectos, lucro cesante o gastos conexos incurridos por el Usuario derivados de la cancelación o modificación del evento. La responsabilidad máxima se limita al valor nominal del ticket pagado.</p>
+                                <h4 className="font-medium text-zinc-200">Artículo 10: Limitación de Responsabilidad y Garantía por Fallas de Plataforma</h4>
+                                <div className="space-y-3">
+                                    <p><span className="text-zinc-300">10.1. Limitación general.</span> Salvo lo dispuesto en los numerales 10.2 al 10.8, Ravehub no será responsable por daños indirectos, lucro cesante ni gastos conexos del Usuario (transporte, alojamiento, entre otros) derivados de la cancelación o modificación del evento. En esos casos se aplicará lo dispuesto en el Artículo 9.</p>
+                                    <p><span className="text-zinc-300">10.2. Aviso sobre fallas técnicas.</span> El Usuario reconoce que la plataforma puede presentar errores, interrupciones o demoras de último momento, incluyendo, sin limitarse a: generación, envío o visualización de tickets y códigos QR, transferencia de entradas, envío de correos y validación de acceso. Ravehub realizará sus mejores esfuerzos para corregirlos de inmediato (reenvío, reemisión o validación manual).</p>
+                                    <div>
+                                        <p><span className="text-zinc-300">10.3. Garantía de reembolso o cambio.</span> Si por causa imputable a Ravehub o a su plataforma el Usuario no recibe, no puede visualizar, transferir o utilizar un ticket válido, y Ravehub no logra solucionarlo, Ravehub enviará al Usuario por correo las siguientes opciones:</p>
+                                        <ul className="list-disc pl-5 mt-2 space-y-1 marker:text-zinc-600">
+                                            <li><span className="text-zinc-300">(a)</span> Reembolso del 100% del monto efectivamente pagado a Ravehub, incluido el cargo por servicio y la cuota inicial; o</li>
+                                            <li><span className="text-zinc-300">(b)</span> Cambio por otro festival o concierto disponible en Ravehub, sujeto a disponibilidad y al pago de la diferencia de precio, si la hubiera.</li>
+                                        </ul>
+                                    </div>
+                                    <p><span className="text-zinc-300">10.4. Plazo de reembolso.</span> El reembolso se efectuará en un plazo de 30 a 90 días hábiles, contados desde que el Usuario elija la opción y entregue sus datos completos y correctos. Este plazo se debe a la conciliación de pagos con pasarelas y bancos y a la validación de datos. Se devolverá por el mismo medio de pago o a una cuenta del titular de la compra.</p>
+                                    <p><span className="text-zinc-300">10.5. Quiénes califican.</span> La garantía del numeral 10.3 aplica solo a Usuarios que pagaron al contado, o en cuotas completando todos los pagos dentro de los plazos pactados, incluido el plazo de gracia del Artículo 6.1. No aplica a quienes incurrieron en mora que implicó la pérdida del precio congelado (Artículo 6.1). Esos Usuarios mantienen el saldo recalculado al valor de la fase vigente y se rigen por los Artículos 6 y 9.</p>
+                                    <div>
+                                        <p><span className="text-zinc-300">10.6. Diferencia entre tipos de falla.</span></p>
+                                        <ul className="list-disc pl-5 mt-2 space-y-1 marker:text-zinc-600">
+                                            <li>Falla de Ravehub o su plataforma: se devuelve el 100% de lo pagado (Artículo 10.3).</li>
+                                            <li>Cancelación definitiva del evento por el Organizador o fuerza mayor: se devuelve únicamente el Valor Nominal del Ticket, y el cargo por servicio no es reembolsable (Artículos 9.3 y 9.4).</li>
+                                            <li>Las fallas de producción, seguridad o ejecución del evento son responsabilidad del Organizador (Artículo 1.2).</li>
+                                        </ul>
+                                    </div>
+                                    <p><span className="text-zinc-300">10.7. Límite de responsabilidad.</span> La responsabilidad total de Ravehub frente al Usuario se limita al monto efectivamente pagado a Ravehub. Esto no afecta los derechos irrenunciables del consumidor ni la responsabilidad por dolo o culpa inexcusable.</p>
+                                    <p><span className="text-zinc-300">10.8. Exclusiones.</span> La garantía no aplica si el problema se debe a datos incorrectos del Usuario (correo, nombre), correos en spam, tickets ya utilizados, duplicados o transferidos, fraude, o fallas de internet o dispositivo del Usuario. El Usuario debe reportar la falla por los canales oficiales de Ravehub lo antes posible.</p>
+                                </div>
                             </div>
                         </section>
                     </div>

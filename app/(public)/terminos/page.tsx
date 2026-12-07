@@ -21,8 +21,9 @@ export default function TerminosPage() {
           <h1 className="text-4xl font-bold text-white mb-4">
             Términos y Condiciones de Venta, Uso y Sistema de Cuotas
           </h1>
-          <p className="text-gray-400">
-            Vigencia: A partir del 01 de Enero de 2025
+          <p className="text-gray-400">Vigencia: A partir del 01 de Enero de 2025</p>
+          <p className="text-gray-500 text-xs">
+            Última actualización: 10 de marzo de 2025
           </p>
         </div>
 
@@ -132,7 +133,7 @@ export default function TerminosPage() {
                         <span className="font-medium">4.1. Cuota Inicial (Pie):</span> El
                         Usuario deberá pagar una cuota inicial no reembolsable que incluye
                         el 100% del Cargo por Servicio más un porcentaje del valor del
-                        ticket.
+                        ticket, salvo lo dispuesto en el Artículo 10.3.
                       </li>
                       <li>
                         <span className="font-medium">4.2. Calendario de Pagos:</span> Es
@@ -194,11 +195,12 @@ export default function TerminosPage() {
                     <div className="space-y-4 pl-4 border-l-2 border-white/10">
                       <div>
                         <p className="font-medium text-white mb-1">
-                          6.1. Mora y Pérdida del Precio Congelado (Regla de los 3 Días)
+                          6.1. Mora y Pérdida del Precio Congelado (Regla de las 24 Horas)
                         </p>
                         <p className="text-gray-400">
                           Si el Usuario no realiza el pago de una cuota en la fecha
-                          pactada, dispondrá de un plazo de gracia de tres (3) días
+                          pactada, dispondrá de un plazo de gracia de veinticuatro (24)
+                          horas
                           corridos para regularizar su situación manteniendo el precio
                           original. Si vencido este plazo el pago no se ha acreditado, el
                           Usuario perderá el beneficio del precio promocional.
@@ -211,11 +213,11 @@ export default function TerminosPage() {
 
                       <div>
                         <p className="font-medium text-white mb-1">
-                          6.2. Plazo Final de Regularización (Regla de los 10 Días)
+                          6.2. Plazo Final de Regularización (Regla de los 5 Días)
                         </p>
                         <p className="text-gray-400">
                           Una vez actualizado el precio, el Usuario dispondrá de un plazo
-                          final de diez (10) días corridos para abonar el nuevo saldo
+                          final de cinco (5) días corridos para abonar el nuevo saldo
                           ajustado.
                         </p>
                       </div>
@@ -225,7 +227,7 @@ export default function TerminosPage() {
                           6.3. Presunción de Desistimiento y Daño Patrimonial
                         </p>
                         <p className="text-gray-400">
-                          Si transcurridos los diez (10) días el Usuario no ha completado
+                          Si transcurridos los cinco (5) días el Usuario no ha completado
                           el pago, se asumirá que desiste de la compra. El Usuario reconoce
                           que su incumplimiento genera un daño patrimonial directo a
                           Ravehub (bloqueo de stock, gastos administrativos y lucro
@@ -240,7 +242,9 @@ export default function TerminosPage() {
                         <p className="text-gray-400">
                           En virtud del daño reconocido, Ravehub procederá a cancelar la
                           reserva y retendrá los montos abonados previamente en concepto de
-                          indemnización. No habrá derecho a reembolso.
+                          indemnización. No habrá derecho a reembolso. Lo anterior aplica
+                          únicamente a incumplimientos del Usuario y no afecta la garantía
+                          del Artículo 10.3 para Usuarios que cumplieron sus pagos.
                         </p>
                       </div>
                     </div>
@@ -263,7 +267,7 @@ export default function TerminosPage() {
                       <li>
                         <span className="font-medium">7.1. No Cambios:</span> No se
                         permiten cambios de fecha, lugar o asiento a solicitud del Usuario,
-                        salvo lo dispuesto en este artículo.
+                        salvo lo dispuesto en este artículo y en el Artículo 10.3(b).
                       </li>
                       <li>
                         <span className="font-medium">7.2. Upgrades (Mejora de Ticket):</span>{' '}
@@ -319,7 +323,8 @@ export default function TerminosPage() {
                       <li>
                         <span className="font-medium">9.3. Devolución de Dinero:</span> En
                         caso de cancelación definitiva, se devolverá el Valor Nominal del
-                        Ticket.
+                        Ticket. El reembolso se efectuará en los plazos indicados en el
+                        Artículo 10.4.
                       </li>
                       <li>
                         <span className="font-medium">
@@ -327,21 +332,101 @@ export default function TerminosPage() {
                         </span>{' '}
                         El Cargo por Servicio no será reembolsado en caso de cancelación,
                         ya que remunera el servicio de intermediación tecnológica ya
-                        ejecutado.
+                        ejecutado. Esto aplica a cancelaciones del evento; no aplica a
+                        fallas imputables a Ravehub (Artículo 10.3).
                       </li>
                     </ul>
                   </div>
 
                   <div>
                     <h3 className="font-medium text-white mb-2">
-                      Artículo 10: Limitación de Responsabilidad
+                      Artículo 10: Limitación de Responsabilidad y Garantía por Fallas de Plataforma
                     </h3>
-                    <p>
-                      Ravehub no será responsable por daños indirectos, lucro cesante o
-                      gastos conexos incurridos por el Usuario derivados de la cancelación
-                      o modificación del evento. La responsabilidad máxima se limita al
-                      valor nominal del ticket pagado.
-                    </p>
+                    <div className="space-y-3">
+                      <p>
+                        <span className="font-medium text-white">10.1. Limitación general.</span>{' '}
+                        Salvo lo dispuesto en los numerales 10.2 al 10.8, Ravehub no será
+                        responsable por daños indirectos, lucro cesante ni gastos conexos
+                        del Usuario (transporte, alojamiento, entre otros) derivados de la
+                        cancelación o modificación del evento. En esos casos se aplicará
+                        lo dispuesto en el Artículo 9.
+                      </p>
+                      <p>
+                        <span className="font-medium text-white">10.2. Aviso sobre fallas técnicas.</span>{' '}
+                        El Usuario reconoce que la plataforma puede presentar errores,
+                        interrupciones o demoras de último momento, incluyendo, sin
+                        limitarse a: generación, envío o visualización de tickets y códigos
+                        QR, transferencia de entradas, envío de correos y validación de
+                        acceso. Ravehub realizará sus mejores esfuerzos para corregirlos de
+                        inmediato (reenvío, reemisión o validación manual).
+                      </p>
+                      <div>
+                        <p>
+                          <span className="font-medium text-white">10.3. Garantía de reembolso o cambio.</span>{' '}
+                          Si por causa imputable a Ravehub o a su plataforma el Usuario no
+                          recibe, no puede visualizar, transferir o utilizar un ticket
+                          válido, y Ravehub no logra solucionarlo, Ravehub enviará al
+                          Usuario por correo las siguientes opciones:
+                        </p>
+                        <ul className="list-disc pl-5 mt-2 space-y-1 text-gray-300">
+                          <li>
+                            <span className="font-medium">(a)</span> Reembolso del 100% del
+                            monto efectivamente pagado a Ravehub, incluido el cargo por
+                            servicio y la cuota inicial; o
+                          </li>
+                          <li>
+                            <span className="font-medium">(b)</span> Cambio por otro
+                            festival o concierto disponible en Ravehub, sujeto a
+                            disponibilidad y al pago de la diferencia de precio, si la
+                            hubiera.
+                          </li>
+                        </ul>
+                      </div>
+                      <p>
+                        <span className="font-medium text-white">10.4. Plazo de reembolso.</span>{' '}
+                        El reembolso se efectuará en un plazo de 30 a 90 días hábiles,
+                        contados desde que el Usuario elija la opción y entregue sus datos
+                        completos y correctos. Este plazo se debe a la conciliación de
+                        pagos con pasarelas y bancos y a la validación de datos. Se
+                        devolverá por el mismo medio de pago o a una cuenta del titular de
+                        la compra.
+                      </p>
+                      <p>
+                        <span className="font-medium text-white">10.5. Quiénes califican.</span>{' '}
+                        La garantía del numeral 10.3 aplica solo a Usuarios que pagaron al
+                        contado, o en cuotas completando todos los pagos dentro de los
+                        plazos pactados, incluido el plazo de gracia del Artículo 6.1. No
+                        aplica a quienes incurrieron en mora que implicó la pérdida del
+                        precio congelado (Artículo 6.1). Esos Usuarios mantienen el saldo
+                        recalculado al valor de la fase vigente y se rigen por los
+                        Artículos 6 y 9.
+                      </p>
+                      <div>
+                        <p>
+                          <span className="font-medium text-white">10.6. Diferencia entre tipos de falla.</span>
+                        </p>
+                        <ul className="list-disc pl-5 mt-2 space-y-1 text-gray-300">
+                          <li>Falla de Ravehub o su plataforma: se devuelve el 100% de lo pagado (Artículo 10.3).</li>
+                          <li>Cancelación definitiva del evento por el Organizador o fuerza mayor: se devuelve únicamente el Valor Nominal del Ticket, y el cargo por servicio no es reembolsable (Artículos 9.3 y 9.4).</li>
+                          <li>Las fallas de producción, seguridad o ejecución del evento son responsabilidad del Organizador (Artículo 1.2).</li>
+                        </ul>
+                      </div>
+                      <p>
+                        <span className="font-medium text-white">10.7. Límite de responsabilidad.</span>{' '}
+                        La responsabilidad total de Ravehub frente al Usuario se limita al
+                        monto efectivamente pagado a Ravehub. Esto no afecta los derechos
+                        irrenunciables del consumidor ni la responsabilidad por dolo o
+                        culpa inexcusable.
+                      </p>
+                      <p>
+                        <span className="font-medium text-white">10.8. Exclusiones.</span>{' '}
+                        La garantía no aplica si el problema se debe a datos incorrectos
+                        del Usuario (correo, nombre), correos en spam, tickets ya
+                        utilizados, duplicados o transferidos, fraude, o fallas de
+                        internet o dispositivo del Usuario. El Usuario debe reportar la
+                        falla por los canales oficiales de Ravehub lo antes posible.
+                      </p>
+                    </div>
                   </div>
                 </div>
               </section>

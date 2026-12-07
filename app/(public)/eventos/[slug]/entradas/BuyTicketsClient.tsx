@@ -968,7 +968,20 @@ function BuyTicketsContent({
   const canCreateOrder = canPurchaseNow || canAdvanceReservation;
   const isAdvanceReservationMode = canAdvanceReservation;
 
+  const requireAcceptedTerms = () => {
+    if (acceptTerms) return true;
+
+    setTermsAttention(true);
+    setTermsAttentionKey((key) => key + 1);
+    toast.error("Debes aceptar los términos y condiciones para continuar.", {
+      duration: 4000,
+    });
+    return false;
+  };
+
   const openAdvanceReservationFlow = () => {
+    if (!requireAcceptedTerms()) return;
+
     if (activePhaseStatus === "sold_out" && nextUpcomingPhase) {
       setSelectedPhase(nextUpcomingPhase.id);
     }
@@ -1022,7 +1035,9 @@ function BuyTicketsContent({
 
   const [isInstallmentMode, setIsInstallmentMode] = useState(false);
   const [installments, setInstallments] = useState<number>(2); // Default to 2 installments when using installment mode
-  const [acceptTerms, setAcceptTerms] = useState(true);
+  const [acceptTerms, setAcceptTerms] = useState(false);
+  const [termsAttention, setTermsAttention] = useState(false);
+  const [termsAttentionKey, setTermsAttentionKey] = useState(0);
   const [showTermsModal, setShowTermsModal] = useState(false);
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const [processing, setProcessing] = useState(false);
@@ -1035,6 +1050,13 @@ function BuyTicketsContent({
   const [advanceInstallments, setAdvanceInstallments] = useState<number>(2);
   // ── New: checkout payment modal ──────────────────────────────────────────
   const [showCheckoutModal, setShowCheckoutModal] = useState(false);
+
+  useEffect(() => {
+    if (!termsAttention) return;
+
+    const timeoutId = window.setTimeout(() => setTermsAttention(false), 4000);
+    return () => window.clearTimeout(timeoutId);
+  }, [termsAttention, termsAttentionKey]);
 
   useEffect(() => {
     if (!firstResolvedPhase) return;
@@ -1193,7 +1215,8 @@ function BuyTicketsContent({
   };
 
   const handlePurchase = async () => {
-    if (!event || !acceptTerms || totalTickets === 0) return;
+    if (!requireAcceptedTerms()) return;
+    if (!event || totalTickets === 0) return;
     // Open the two-path checkout modal instead of going directly to WhatsApp.
     // The modal handles both "Pagar Ahora" (proof upload, auth required)
     // and "Pedir por WhatsApp" (no auth required).
@@ -1201,6 +1224,8 @@ function BuyTicketsContent({
   };
 
   const handleAdvanceReservationCheckout = () => {
+    if (!requireAcceptedTerms()) return;
+
     const selectedTickets = ticketSelections.filter(
       (selection) => selection.quantity > 0,
     );
@@ -1862,7 +1887,7 @@ function BuyTicketsContent({
                 <Button
                   type="button"
                   className="w-full sm:w-auto bg-orange-500 hover:bg-orange-400 text-white"
-                  onClick={() => setShowAdvanceReservationSheet(true)}
+                  onClick={openAdvanceReservationFlow}
                 >
                   Realizar una reserva con anticipación
                 </Button>
@@ -1886,19 +1911,37 @@ function BuyTicketsContent({
             </div>
 
             {/* 5. PAYMENT METHOD - Cuando ya decidieron comprar */}
-            {totalTickets > 0 && !isAdvanceReservationMode && (
+            {totalTickets > 0 && (
               <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.08] via-white/[0.04] to-zinc-900/40 backdrop-blur-2xl shadow-lg shadow-black/10 group">
                 {/* Shine effect */}
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent blur-sm opacity-50" />
 
                 <div className="p-6 space-y-4">
                   {/* Terms */}
-                  <div className="flex items-start gap-3 pt-6 border-t border-white/10">
+                  <motion.div
+                    key={termsAttentionKey}
+                    animate={
+                      termsAttention
+                        ? { x: [0, -6, 6, -6, 6, 0] }
+                        : { x: 0 }
+                    }
+                    transition={{ duration: 0.45 }}
+                    className={`flex items-start gap-3 pt-6 border-t border-white/10 rounded-lg transition-colors duration-300 ${
+                      termsAttention
+                        ? "bg-red-500/10 ring-1 ring-red-500/80"
+                        : ""
+                    }`}
+                  >
                     <Checkbox
                       id="terms"
                       checked={acceptTerms}
-                      onCheckedChange={(c) => setAcceptTerms(c === true)}
-                      className="mt-1 data-[state=checked]:bg-orange-500 border-white/20"
+                      onCheckedChange={(c) => {
+                        setAcceptTerms(c === true);
+                        setTermsAttention(false);
+                      }}
+                      className={`mt-1 data-[state=checked]:bg-orange-500 ${
+                        termsAttention ? "border-red-500" : "border-white/20"
+                      }`}
                       style={{
                         backgroundColor: acceptTerms
                           ? colorPalette.primary
@@ -1910,7 +1953,9 @@ function BuyTicketsContent({
                     />
                     <Label
                       htmlFor="terms"
-                      className="text-sm text-zinc-400 leading-relaxed cursor-pointer select-none"
+                      className={`text-sm leading-relaxed cursor-pointer select-none ${
+                        termsAttention ? "text-red-300" : "text-zinc-400"
+                      }`}
                     >
                       Acepto los{" "}
                       <span
@@ -1934,7 +1979,7 @@ function BuyTicketsContent({
                       </span>{" "}
                       y las normas del evento.
                     </Label>
-                  </div>
+                  </motion.div>
 
                   {/* Terms Modal */}
                   <TermsModal
@@ -2140,9 +2185,11 @@ function BuyTicketsContent({
                   disabled={
                     !canCreateOrder ||
                     (canPurchaseNow
-                      ? totalTickets === 0 || !acceptTerms || processing
+                      ? totalTickets === 0 || processing
                       : false) ||
-                    (canAdvanceReservation ? processing : false)
+                    (canAdvanceReservation
+                      ? totalTickets === 0 || processing
+                      : false)
                   }
                   onClick={
                     canPurchaseNow
@@ -2321,9 +2368,11 @@ function BuyTicketsContent({
               disabled={
                 !canCreateOrder ||
                 (canPurchaseNow
-                  ? totalTickets === 0 || !acceptTerms || processing
+                  ? totalTickets === 0 || processing
                   : false) ||
-                (canAdvanceReservation ? processing : false)
+                (canAdvanceReservation
+                  ? totalTickets === 0 || processing
+                  : false)
               }
               onClick={
                 canPurchaseNow
