@@ -289,5 +289,14 @@ service cloud.firestore {
       allow delete: if request.auth != null &&
         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'moderator'];
     }
+
+    // Entry change/refund requests and rate limits are accessed through server API routes only.
+    match /entryChangeRequests/{requestId} {
+      allow read, write: if false;
+    }
+
+    match /entryRequestRateLimits/{rateLimitId} {
+      allow read, write: if false;
+    }
   }
 }
